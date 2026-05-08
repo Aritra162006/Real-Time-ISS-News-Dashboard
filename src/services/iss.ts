@@ -17,21 +17,30 @@ export interface AstrosResponse {
 }
 
 /**
- * Fetches the current location of the ISS.
+ * Fetches the current location of the ISS using HTTPS compatible API.
  */
 export async function fetchISSLocation(): Promise<ISSLocationResponse> {
-  const response = await fetch('http://api.open-notify.org/iss-now.json');
+  const response = await fetch('https://api.wheretheiss.at/v1/satellites/25544');
   if (!response.ok) {
     throw new Error('Failed to fetch ISS location');
   }
-  return response.json();
+  const data = await response.json();
+  // Map the wheretheiss.at format to our existing internal interface
+  return {
+    message: 'success',
+    timestamp: data.timestamp,
+    iss_position: {
+      latitude: data.latitude.toString(),
+      longitude: data.longitude.toString()
+    }
+  };
 }
 
 /**
- * Fetches the list of people currently in space.
+ * Fetches the list of people currently in space using an HTTPS proxy.
  */
 export async function fetchAstros(): Promise<AstrosResponse> {
-  const response = await fetch('http://api.open-notify.org/astros.json');
+  const response = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent('http://api.open-notify.org/astros.json'));
   if (!response.ok) {
     throw new Error('Failed to fetch astronauts');
   }

@@ -28,8 +28,9 @@ export async function fetchNews(query: string = 'space'): Promise<NewsArticle[]>
   try {
     if (!API_KEY) throw new Error('No API Key');
 
+    const url = `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&pageSize=10&apiKey=${API_KEY}`;
     const response = await fetch(
-      `https://newsapi.org/v2/everything?q=${query}&sortBy=publishedAt&pageSize=10&apiKey=${API_KEY}`
+      `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`
     );
     
     if (!response.ok) throw new Error('NewsAPI request failed');
