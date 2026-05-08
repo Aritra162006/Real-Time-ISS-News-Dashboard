@@ -43,11 +43,25 @@ export async function fetchAstros(): Promise<AstrosResponse> {
  */
 export async function fetchLocationName(lat: number, lon: number): Promise<string> {
   try {
-    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1`);
-    if (!response.ok) return 'Unknown Location (Ocean)';
+    // Added email parameter to comply with Nominatim usage policy for browser environments
+    const email = import.meta.env.VITE_CONTACT_EMAIL || 'user@example.com';
+    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=10&addressdetails=1&email=${email}`);
+    
+    if (!response.ok) return 'Over ocean / remote area';
+    
     const data = await response.json();
-    return data.display_name || 'Unknown Location (Ocean)';
+    
+    if (data.address) {
+      const { city, state, country, name } = data.address;
+      // Try to construct a concise location string
+      if (city && country) return `${city}, ${country}`;
+      if (state && country) return `${state}, ${country}`;
+      if (name && country) return `${name}, ${country}`;
+      if (country) return country;
+    }
+    
+    return data.display_name ? data.display_name.split(',').slice(0, 2).join(',') : 'Over ocean / remote area';
   } catch (error) {
-    return 'Unknown Location (Ocean)';
+    return 'Over ocean / remote area';
   }
 }

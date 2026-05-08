@@ -129,7 +129,7 @@ export default function ISSMap() {
           <MapContainer 
             center={[latestPoint.lat, latestPoint.lng]} 
             zoom={2} 
-            scrollWheelZoom={false}
+            scrollWheelZoom={true}
             className="h-full w-full"
           >
             <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />

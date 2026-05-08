@@ -46,39 +46,8 @@ export async function fetchNews(query: string = 'space'): Promise<NewsArticle[]>
 
     return articles;
   } catch (error) {
-    console.error('Error fetching news, returning mock data:', error);
-    return getMockNews();
+    console.error('Error fetching news:', error);
+    return [];
   }
 }
 
-function getMockNews(): NewsArticle[] {
-  return [
-    {
-      title: "James Webb Telescope Discovers New Star System",
-      source: { name: "NASA News" },
-      author: "Jane Doe",
-      publishedAt: new Date().toISOString(),
-      url: "https://nasa.gov",
-      urlToImage: "https://images.unsplash.com/photo-1464802686167-b939a6910659?w=800",
-      description: "A groundbreaking discovery has been made by the JWST, revealing a complex star system with potential habitable planets."
-    },
-    {
-      title: "SpaceX Successfully Launches Crew-9 Mission",
-      source: { name: "Space.com" },
-      author: "John Smith",
-      publishedAt: new Date().toISOString(),
-      url: "https://space.com",
-      urlToImage: "https://images.unsplash.com/photo-1517976487492-5750f3195933?w=800",
-      description: "The Falcon 9 rocket successfully delivered the crew to the ISS earlier today, marking another milestone for private space flight."
-    },
-    {
-      title: "Mars Rover Finds Ancient River Bed",
-      source: { name: "Science Daily" },
-      author: "Alice Cooper",
-      publishedAt: new Date().toISOString(),
-      url: "https://sciencedaily.com",
-      urlToImage: "https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=800",
-      description: "New data from the Perseverance rover suggests that Mars once had flowing rivers much larger than previously thought."
-    }
-  ];
-}
